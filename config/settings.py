@@ -132,7 +132,6 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
-    # Base de datos de producción en Render.
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
@@ -142,7 +141,6 @@ if DATABASE_URL:
         )
     }
 else:
-    # Base de datos PostgreSQL local.
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -277,7 +275,7 @@ if not DEBUG:
         "https",
     )
 
-    # Render realiza la redirección HTTP hacia HTTPS en su infraestructura.
+    # Render administra la redirección HTTP hacia HTTPS.
     SECURE_SSL_REDIRECT = False
 
     # Protección de cookies.
@@ -294,3 +292,25 @@ if not DEBUG:
     SILENCED_SYSTEM_CHECKS = [
         "security.W008",
     ]
+
+
+# ============================================================
+# REGISTRO DE ERRORES PARA RENDER
+# ============================================================
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": "ERROR",
+            "propagate": True,
+        },
+    },
+}
